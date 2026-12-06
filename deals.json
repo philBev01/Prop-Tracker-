@@ -1,0 +1,42 @@
+{
+ "deals": {
+  "Apex": [
+   {
+    "code": "SAVENOW",
+    "pct": 90.0,
+    "applies": "90% Off All Evaluations",
+    "note": "90% off every evaluation with code SAVENOW . Standard routes still charge an activation fee once you pass; No Activation Fee routes do not."
+   },
+   {
+    "code": "SAVENOW",
+    "pct": null,
+    "applies": "Five Accounts, One Checkout",
+    "note": "Most routes sell a five pack at a lower per-account price \u2014 five 25K Intraday Standard evaluations run $74.95, or $14.99 each against $16.70 bought singly. Useful given Apex allows up to 20 funded accounts. Not offered o"
+   }
+  ],
+  "MyFundedFutures": [
+   {
+    "code": "CLUB",
+    "pct": 50.0,
+    "applies": "50% Off All Accounts",
+    "note": "Code CLUB takes 50 percent off every Builder, Rapid, Rapid EOD and Pro account for new users, which is what the prices in the table above show. A 25K Builder falls from $105.00 to $52.50 and a 150K Pro from $557.00 to $2"
+   }
+  ],
+  "Lucid": [
+   {
+    "code": "No code needed",
+    "pct": 45.0,
+    "applies": "45% Off All Evaluations",
+    "note": "Lucid applies its own coupon at checkout \u2014 there is no code to enter. All three evaluations are also discounted further while the daily loss limit is switched on, which is the cheaper build and the one priced here. Lucid"
+   },
+   {
+    "code": "No code needed",
+    "pct": 30.0,
+    "applies": "30% Off LucidDirect",
+    "note": "A flat 30 percent off every size, applied at checkout with no code. A 25K falls from $329.00 to $230.30, a 50K from $515.00 to $360.50, a 100K from $700.00 to $490.00 and a 150K from $836.00 to $585.20. LucidDirect has n"
+   }
+  ]
+ },
+ "checked": "2026-12-06T18:01+00:00",
+ "error": ""
+}
