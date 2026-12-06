@@ -1,0 +1,7 @@
+[
+  {"firm": "MyFundedFutures", "code": "CLUB", "pct": 40, "applies": "Builder 25K (confirmed on site)", "ends": "Not confirmed", "checked": "Dec 6"},
+  {"firm": "MyFundedFutures", "code": "IMAN", "pct": 40, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
+  {"firm": "Lucid", "code": "VAULT", "pct": null, "applies": "Percent not confirmed", "ends": "Not confirmed", "checked": "Dec 6"},
+  {"firm": "Lucid", "code": "IMAN", "pct": 30, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
+  {"firm": "Apex", "code": "Code name needed", "pct": 90, "applies": "25K Intraday Trail, Standard and No Activation Fee (confirmed on site)", "ends": "Not confirmed", "checked": "Dec 6"}
+]
