@@ -1,5 +1,6 @@
 """Reads current 25K, $0-activation prices, rules and each firm's public code from
-Save On Prop Firms, adds your own codes from my_codes.json, writes data.json."""
+Save On Prop Firms, then applies your confirmed codes from overrides.json and your
+own codes from my_codes.json, and writes data.json."""
 import csv, json, os, re, datetime as dt
 import requests
 from bs4 import BeautifulSoup
@@ -65,6 +66,7 @@ def parse_codes(soup):
 def main():
     old = json.load(open("data.json")) if os.path.exists("data.json") else {"rows": []}
     mine = json.load(open("my_codes.json"))
+    ov = json.load(open("overrides.json")) if os.path.exists("overrides.json") else {}
     olds = {(r["firm"], r["plan"]): r for r in old["rows"]}
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     errors, codes, rows = [], {}, []
@@ -82,17 +84,27 @@ def main():
             errors.append(f"{short}: no 25K $0-activation plans read, showing last saved data")
             got = [dict(r, stale=True) for r in old["rows"] if r["firm"] == short]
         rows += got
+    for firm, o in ov.items():  # codes you confirmed on the firm's own site
+        codes[firm] = dict(pct=o.get("pct"), applies=o.get("applies", "All plans"), code=o.get("code", ""),
+                           verified=o.get("verified", "") + " (confirmed by you)")
     for r in rows:
-        mc = {n: p[r["firm"]] for n, p in mine.items() if p.get(r["firm"])}
+        o = ov.get(r["firm"], {})
+        p = o.get("plans", {}).get(r["plan"], {})
+        r["list"] = p.get("list", r["list"])
+        if o.get("pct") is not None and r["list"]:
+            r["public"] = round(r["list"] * (1 - o["pct"] / 100), 2)
+        if "price" in p:
+            r["public"] = p["price"]
+        mc = {n: q[r["firm"]] for n, q in mine.items() if q.get(r["firm"])}
         name, pct = max(mc.items(), key=lambda x: x[1]) if mc else (None, 0)
         r["mine_code"] = name
         r["mine"] = round(r["list"] * (1 - pct / 100), 2) if pct and r["list"] else None
         use_mine = r["mine"] is not None and (r["public"] is None or r["mine"] < r["public"])
         r["best"] = r["mine"] if use_mine else r["public"]
         r["best_code"] = name if use_mine else codes.get(r["firm"], {}).get("code")
-        o = olds.get((r["firm"], r["plan"]))
-        if o:
-            r["prev"] = o["best"] if o["best"] != r["best"] else o.get("prev")
+        old_row = olds.get((r["firm"], r["plan"]))
+        if old_row:
+            r["prev"] = old_row["best"] if old_row["best"] != r["best"] else old_row.get("prev")
     key = lambda rs: sorted((r["firm"], r["plan"], r["list"], r["public"], r["best"]) for r in rs)
     if key(rows) != key(old["rows"]):
         fresh = not os.path.exists("history.csv")
