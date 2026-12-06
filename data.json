@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T18:37+00:00",
+ "checked": "2026-12-06T20:41+00:00",
  "codes": {
   "Apex": {
    "pct": 90,
@@ -62,7 +62,8 @@
    "mine_code": "IMAN",
    "mine": 63.0,
    "best": 63.0,
-   "best_code": "CLUB"
+   "best_code": "CLUB",
+   "prev": null
   },
   {
    "plan": "Rapid",
@@ -79,7 +80,8 @@
    "mine_code": "IMAN",
    "mine": 87.0,
    "best": 87.0,
-   "best_code": "CLUB"
+   "best_code": "CLUB",
+   "prev": null
   },
   {
    "plan": "Rapid EOD",
@@ -96,7 +98,8 @@
    "mine_code": "IMAN",
    "mine": 97.2,
    "best": 97.2,
-   "best_code": "CLUB"
+   "best_code": "CLUB",
+   "prev": null
   },
   {
    "plan": "Rapid EOD DLL",
@@ -113,7 +116,8 @@
    "mine_code": "IMAN",
    "mine": 87.0,
    "best": 87.0,
-   "best_code": "CLUB"
+   "best_code": "CLUB",
+   "prev": null
   },
   {
    "plan": "Daily EOD",
