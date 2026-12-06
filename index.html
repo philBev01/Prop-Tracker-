@@ -34,6 +34,8 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 th{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 tr.top td{background:color-mix(in srgb,var(--best) 9%,transparent)}
+td a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+td a:hover{text-decoration-color:currentColor}
 .p{font-weight:700;font-size:17px;white-space:nowrap}
 .good{color:var(--best)}
 .old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-left:4px}
@@ -53,27 +55,35 @@ tr.top td{background:color-mix(in srgb,var(--best) 9%,transparent)}
 <thead><tr><th>Firm and plan</th><th>List</th><th>Public code</th><th>Your code</th><th>Best price</th><th>Reset</th><th>Target / drawdown</th><th>Daily loss</th><th>Consistency</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
-<p class="m" style="margin-top:14px;max-width:80ch">25K plans with no activation fee only. Entries you confirmed on a firm’s own site override everything else. Codes marked “Found automatically” come from a third-party deals site and are not verified by the firm, so confirm at checkout.</p>
+<p class="m" style="margin-top:14px;max-width:80ch">25K plans with no activation fee only. Click any price to open that firm’s checkout in a new tab, then paste the code shown. Entries you confirmed on a firm’s own site override everything else. Codes marked “Found automatically” come from a third-party deals site and are not verified by the firm, so confirm at checkout.</p>
 </main>
 <script>
 var D=null,FIRMS=["Apex","MyFundedFutures","Lucid"];
+var LINKS={
+ Apex:function(r){return "https://apextraderfunding.com/?picker_vendor=Tradovate&picker_type="+(/eod/i.test(r.plan)?"eod-trail":"intraday-trail")+"&picker_balance=25k&picker_fee=nofee#products"},
+ MyFundedFutures:function(){return "https://myfundedfutures.com/challenge"},
+ Lucid:function(){return "https://dash.lucidtrading.com/#/add-account"}
+};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function usd(v){return v==null?"–":"$"+(v%1?v.toFixed(2):v)}
 function ago(s){var m=Math.round((Date.now()-new Date(s))/60000);return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function cell(tr,x,c){var td=el("td",c,x);tr.appendChild(td);return td}
 function get(u){return fetch(u+"?"+Date.now()).then(function(r){return r.json()})}
+function link(r,v,cls){
+ if(v==null)return el("span",cls,"–");
+ var a=el("a",cls,usd(v));a.href=LINKS[r.firm](r);a.target="_blank";a.rel="noopener noreferrer";a.title="Open the "+r.firm+" checkout";return a}
 function render(){
  var f=$("firm").value,body=$("rows");body.textContent="";
  var rows=D.rows.filter(function(r){return !f||r.firm===f}).sort(function(a,b){return (a.best==null)-(b.best==null)||a.best-b.best});
  rows.forEach(function(r,i){
   var tr=el("tr",i===0?"top":"");
   var t=cell(tr,"");t.appendChild(el("strong",null,r.firm));t.appendChild(el("br"));t.appendChild(el("span","m",r.plan+(r.stale?" (last saved)":"")));
-  cell(tr,usd(r.list));
-  cell(tr,usd(r.public));
-  var mine=cell(tr,r.mine==null?"–":usd(r.mine));
+  cell(tr,"").appendChild(link(r,r.list));
+  cell(tr,"").appendChild(link(r,r.public));
+  var mine=cell(tr,"");mine.appendChild(link(r,r.mine));
   if(r.mine!=null){mine.appendChild(el("br"));mine.appendChild(el("span","chip",r.mine_code))}
-  var b=cell(tr,"");b.appendChild(el("span","p good",usd(r.best)));
+  var b=cell(tr,"");b.appendChild(link(r,r.best,"p good"));
   if(r.prev!=null&&r.prev!==r.best){b.appendChild(el("span","old",usd(r.prev)))}
   if(r.best_code){b.appendChild(el("br"));b.appendChild(el("span","chip",r.best_code))}
   cell(tr,usd(r.reset));
@@ -122,4 +132,3 @@ Promise.all([get("data.json"),get("sales.json").catch(function(){return []}),get
 $("firm").onchange=render;
 </script>
 </body>
-</html>
