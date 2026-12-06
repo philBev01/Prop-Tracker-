@@ -128,7 +128,7 @@ Promise.all([get("data.json"),get("sales.json").catch(function(){return []}),get
  $("err").textContent=(D.errors||[]).join(" ");
  $("info").textContent=dd.checked?"Live codes last read "+ago(dd.checked)+" from ThePropFirmGuide."+(dd.error?" Problem reading them: "+dd.error:""):"Live codes haven’t been read yet.";
  codes(D,a[1],dd);render();
-}).catch(function(){$("sub").textContent="";$("err").textContent="Couldn’t load data.json. Run the Update prices workflow once, then refresh."});
+}).catch(function(e){$("sub").textContent="Error: "+e.message+" | "+String(e.stack).slice(0,300);var q=document.createElement("p");q.textContent="";$("err").textContent="Couldn’t load data.json. Run the Update prices workflow once, then refresh."});
 $("firm").onchange=render;
 </script>
 </body>
