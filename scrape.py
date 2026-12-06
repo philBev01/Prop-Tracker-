@@ -1,0 +1,105 @@
+"""Reads current 25K, $0-activation prices, rules and each firm's public code from
+Save On Prop Firms, adds your own codes from my_codes.json, writes data.json."""
+import csv, json, os, re, datetime as dt
+import requests
+from bs4 import BeautifulSoup
+
+BASE = "https://saveonpropfirms.com"
+FIRMS = {  # short name: (name on the promos page, accounts page)
+    "Apex": ("Apex Trader Funding", "/prop-firms/apex-trader-funding/accounts"),
+    "MyFundedFutures": ("My Funded Futures", "/prop-firms/my-funded-futures/accounts"),
+    "Lucid": ("Lucid Trading", "/prop-firms/lucid-trading/accounts"),
+}
+SIZE = "25K"
+
+
+def get(path):
+    r = requests.get(BASE + path, headers={"User-Agent": "Mozilla/5.0 (personal price tracker)"}, timeout=30)
+    r.raise_for_status()
+    return BeautifulSoup(r.text, "html.parser")
+
+
+def money(s):
+    m = re.search(r"\d[\d,]*\.?\d*", s or "")
+    return float(m.group().replace(",", "")) if m else None
+
+
+def label(s):
+    m = re.match(r"\$(\d+)K\s*(.*)", s.strip())
+    return (m.group(1) + "K", m.group(2).strip() or "Standard") if m else (None, None)
+
+
+def parse_firm(path):
+    prices, rules = {}, {}
+    for t in get(path).find_all("table"):
+        rows = [[c.get_text(" ", strip=True) for c in r.find_all(["th", "td"])] for r in t.find_all("tr")]
+        if not rows:
+            continue
+        head = " ".join(rows[0])
+        for c in rows[1:]:
+            size, plan = label(c[0]) if c else (None, None)
+            if size != SIZE:
+                continue
+            if "List price" in head and len(c) >= 5:
+                prices[plan] = dict(plan=plan, list=money(c[1]), public=money(c[2]), activation=c[3], reset=money(c[4]))
+            elif "Target" in head and "Min days" in head and len(c) >= 6:
+                rules[plan] = dict(target=c[1], drawdown=c[2], daily=c[3], consistency=c[4], mindays=c[5])
+    return [dict(p, **rules.get(n, {})) for n, p in prices.items()
+            if p["activation"].strip().lower() in ("none", "$0", "0")]
+
+
+def parse_codes(soup):
+    lines, codes = list(soup.stripped_strings), {}
+    for short, (name, _) in FIRMS.items():
+        for i in range(len(lines) - 4):
+            if lines[i] == name and lines[i + 1].startswith("Save"):
+                codes[short] = dict(pct=money(lines[i + 1]), applies=lines[i + 2], code=lines[i + 3], verified=lines[i + 4])
+                break
+    return codes
+
+
+def main():
+    old = json.load(open("data.json")) if os.path.exists("data.json") else {"rows": []}
+    mine = json.load(open("my_codes.json"))
+    olds = {(r["firm"], r["plan"]): r for r in old["rows"]}
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+    errors, codes, rows = [], {}, []
+    try:
+        codes = parse_codes(get("/promos"))
+    except Exception as e:
+        errors.append(f"Codes: {e}")
+    for short, (_, path) in FIRMS.items():
+        try:
+            got = [dict(r, firm=short) for r in parse_firm(path)]
+        except Exception as e:
+            got = []
+            errors.append(f"{short}: {e}")
+        if not got:
+            errors.append(f"{short}: no 25K $0-activation plans read, showing last saved data")
+            got = [dict(r, stale=True) for r in old["rows"] if r["firm"] == short]
+        rows += got
+    for r in rows:
+        mc = {n: p[r["firm"]] for n, p in mine.items() if p.get(r["firm"])}
+        name, pct = max(mc.items(), key=lambda x: x[1]) if mc else (None, 0)
+        r["mine_code"] = name
+        r["mine"] = round(r["list"] * (1 - pct / 100), 2) if pct and r["list"] else None
+        use_mine = r["mine"] is not None and (r["public"] is None or r["mine"] < r["public"])
+        r["best"] = r["mine"] if use_mine else r["public"]
+        r["best_code"] = name if use_mine else codes.get(r["firm"], {}).get("code")
+        o = olds.get((r["firm"], r["plan"]))
+        if o:
+            r["prev"] = o["best"] if o["best"] != r["best"] else o.get("prev")
+    key = lambda rs: sorted((r["firm"], r["plan"], r["list"], r["public"], r["best"]) for r in rs)
+    if key(rows) != key(old["rows"]):
+        fresh = not os.path.exists("history.csv")
+        with open("history.csv", "a", newline="") as f:
+            w = csv.writer(f)
+            if fresh:
+                w.writerow(["time", "firm", "plan", "list", "public_code_price", "your_code_price", "best"])
+            for r in rows:
+                w.writerow([now, r["firm"], r["plan"], r["list"], r["public"], r["mine"], r["best"]])
+    json.dump(dict(checked=now, codes=codes, mine=mine, errors=errors, rows=rows), open("data.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

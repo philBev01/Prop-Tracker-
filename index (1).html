@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>25K Prop Firm Price Tracker</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--fg:#14202b;--mut:#5d6b78;--line:#d9e0e6;--best:#0b7a5a;--warn:#b45309;--chip:#e8eef3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18222b;--fg:#e6edf3;--mut:#93a1ad;--line:#2a3743;--best:#3ecf9c;--warn:#f0a35c;--chip:#223038;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--fg:#e6edf3;--mut:#93a1ad;--line:#2a3743;--best:#3ecf9c;--warn:#f0a35c;--chip:#223038;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 16px}
+#err{color:var(--warn);margin:0 0 12px}
+select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin:0 0 14px}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.c b{display:block;margin-bottom:4px}
+.chip{display:inline-block;background:var(--chip);border-radius:4px;padding:1px 7px;font-size:13px;margin-right:4px}
+.m{color:var(--mut);font-size:13px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:960px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.top td{background:color-mix(in srgb,var(--best) 9%,transparent)}
+.p{font-weight:700;font-size:17px;white-space:nowrap}
+.good{color:var(--best)}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px;margin-left:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>25K prop firm price tracker</h1>
+<p class="sub" id="sub">Loading…</p>
+<p id="err"></p>
+<div class="codes" id="codes"></div>
+<select id="firm" aria-label="Firm"><option value="">All firms</option><option>Apex</option><option>MyFundedFutures</option><option>Lucid</option></select>
+<div class="wrap"><table>
+<thead><tr><th>Firm and plan</th><th>List</th><th>Public code</th><th>Your code</th><th>Best price</th><th>Reset</th><th>Target / drawdown</th><th>Daily loss</th><th>Consistency</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="m" style="margin-top:14px;max-width:80ch">25K plans with no activation fee only. Prices and public codes come from Save On Prop Firms and can lag a firm’s own site, so confirm at checkout. “Your code” uses the discounts in my_codes.json.</p>
+</main>
+<script>
+var D=null;
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function usd(v){return v==null?"–":"$"+(v%1?v.toFixed(2):v)}
+function ago(s){var m=Math.round((Date.now()-new Date(s))/60000);return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+function cell(tr,x,c){var td=el("td",c,x);tr.appendChild(td);return td}
+function render(){
+ var f=$("firm").value,body=$("rows");body.textContent="";
+ var rows=D.rows.filter(function(r){return !f||r.firm===f}).sort(function(a,b){return (a.best==null)-(b.best==null)||a.best-b.best});
+ rows.forEach(function(r,i){
+  var tr=el("tr",i===0?"top":"");
+  var t=cell(tr,"");t.appendChild(el("strong",null,r.firm));t.appendChild(el("br"));t.appendChild(el("span","m",r.plan+(r.stale?" (last saved)":"")));
+  cell(tr,usd(r.list));
+  var pub=cell(tr,usd(r.public));
+  var mine=cell(tr,r.mine==null?"–":usd(r.mine));
+  if(r.mine!=null){mine.appendChild(el("br"));mine.appendChild(el("span","chip",r.mine_code))}
+  var b=cell(tr,"");b.appendChild(el("span","p good",usd(r.best)));
+  if(r.prev!=null&&r.prev!==r.best){b.appendChild(el("span","old",usd(r.prev)))}
+  if(r.best_code){b.appendChild(el("br"));b.appendChild(el("span","chip",r.best_code))}
+  cell(tr,usd(r.reset));
+  cell(tr,(r.target||"–")+" / "+(r.drawdown||"–"));
+  cell(tr,r.daily||"–");cell(tr,r.consistency||"–");
+  body.appendChild(tr);
+ });
+}
+function go(d){
+ D=d;
+ $("sub").textContent="Last checked "+ago(d.checked)+". Updates itself every 4 hours.";
+ $("err").textContent=(d.errors||[]).join(" ");
+ var box=$("codes");
+ ["Apex","MyFundedFutures","Lucid"].forEach(function(k){
+  var c=d.codes[k]||{},card=el("div","c");
+  card.appendChild(el("b",null,k));
+  var l=el("div");l.appendChild(el("span","chip",c.code||"No code found"));l.appendChild(document.createTextNode(c.pct!=null?c.pct+"% off":""));card.appendChild(l);
+  if(c.applies)card.appendChild(el("div","m",c.applies+". Verified "+c.verified.replace("Verified ","")+"."));
+  Object.keys(d.mine).forEach(function(n){var p=d.mine[n][k];card.appendChild(el("div","m","Your code "+n+": "+(p?p+"% off":"nothing")))});
+  box.appendChild(card);
+ });
+ render();
+}
+$("firm").onchange=render;
+fetch("data.json?"+Date.now()).then(function(r){return r.json()}).then(go).catch(function(){
+ $("sub").textContent="";$("err").textContent="Couldn’t load data.json. Run the Update prices workflow once, then refresh."});
+</script>
+</body>
+</html>
