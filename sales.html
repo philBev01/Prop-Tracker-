@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Current prop firm sale codes</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--fg:#14202b;--mut:#5d6b78;--line:#d9e0e6;--best:#0b7a5a;--chip:#e8eef3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--card:#18222b;--fg:#e6edf3;--mut:#93a1ad;--line:#2a3743;--best:#3ecf9c;--chip:#223038;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10171d;--card:#18222b;--fg:#e6edf3;--mut:#93a1ad;--line:#2a3743;--best:#3ecf9c;--chip:#223038;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+a{color:var(--best)}
+.sub,.m{color:var(--mut)}
+.m{font-size:13px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:0 0 12px}
+.r{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.r:first-of-type{border-top:0}
+.chip{background:var(--chip);border-radius:4px;padding:1px 8px;font-weight:700}
+.pct{color:var(--best);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>Current sale codes</h1>
+<p class="sub">Codes confirmed on each firm’s site, plus your own. <a href="./">Back to prices</a></p>
+<div id="list"></div>
+</main>
+<script>
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+Promise.all([
+ fetch("sales.json?"+Date.now()).then(function(r){return r.json()}),
+ fetch("data.json?"+Date.now()).then(function(r){return r.json()}).catch(function(){return {codes:{}}})
+]).then(function(a){
+ var list=a[0],codes=a[1].codes||{},box=document.getElementById("list");
+ ["Apex","MyFundedFutures","Lucid"].forEach(function(k){
+  var rows=list.filter(function(x){return x.firm===k}).sort(function(x,y){return (y.pct||0)-(x.pct||0)});
+  var c=codes[k];
+  if(c&&c.code&&!rows.some(function(x){return x.code.toLowerCase()===c.code.toLowerCase()}))
+   rows.push({code:c.code,pct:c.pct,applies:c.applies,ends:"See firm site",checked:c.verified,auto:true});
+  var card=el("div","f");card.appendChild(el("h2",null,k));
+  if(!rows.length)card.appendChild(el("div","m","No codes listed yet."));
+  rows.forEach(function(x){
+   var r=el("div","r");
+   r.appendChild(el("span","chip",x.code));
+   r.appendChild(el("span","pct",x.pct!=null?x.pct+"% off":"% not confirmed"));
+   r.appendChild(el("span",null,x.applies||""));
+   r.appendChild(el("span","m","Ends: "+(x.ends||"unknown")));
+   r.appendChild(el("span","m","Checked "+(x.checked||"")+(x.auto?" (found automatically)":"")));
+   card.appendChild(r);
+  });
+  box.appendChild(card);
+ });
+});
+</script>
+</body>
+</html>
