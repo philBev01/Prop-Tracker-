@@ -51,9 +51,13 @@ def parse_firm(path):
 def parse_codes(soup):
     lines, codes = list(soup.stripped_strings), {}
     for short, (name, _) in FIRMS.items():
-        for i in range(len(lines) - 4):
-            if lines[i] == name and lines[i + 1].startswith("Save"):
-                codes[short] = dict(pct=money(lines[i + 1]), applies=lines[i + 2], code=lines[i + 3], verified=lines[i + 4])
+        for i, l in enumerate(lines):
+            if l != name:
+                continue
+            block = " ".join(lines[i + 1:i + 16])
+            m = re.match(r"Save\s*(\d+)\s*%\s*Applies to\s*(.+?)\s+(\S+)\s+Verified\s+(\w+\s+\d+)", block)
+            if m:
+                codes[short] = dict(pct=float(m.group(1)), applies=m.group(2), code=m.group(3), verified=m.group(4))
                 break
     return codes
 
