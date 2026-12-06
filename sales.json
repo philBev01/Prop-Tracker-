@@ -1,6 +1,4 @@
-[
-  {"firm": "MyFundedFutures", "code": "IMAN", "pct": 40, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
-  {"firm": "Lucid", "code": "VAULT", "pct": 30, "applies": "All plans (confirmed by you)", "ends": "Not confirmed", "checked": "Dec 6"},
-  {"firm": "Lucid", "code": "IMAN", "pct": 30, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
-  {"firm": "Lucid", "code": "SOPF", "pct": 30, "applies": "All accounts (Save On Prop Firms)", "ends": "Not stated", "checked": "Dec 5"}
-]
+{
+  "MyFundedFutures": {"code": "CLUB", "pct": 40, "applies": "Builder, Rapid, Rapid EOD and Pro", "verified": "Dec 6"},
+  "Apex": {"code": "SAVENOW", "pct": 90, "applies": "All evaluations. The 90% is confirmed on Apex's site, the code name is from ThePropFirmGuide", "verified": "Dec 6"}
+}
