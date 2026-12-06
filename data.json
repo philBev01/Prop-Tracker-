@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-06T01:38+00:00",
+ "checked": "2026-12-06T01:41+00:00",
  "codes": {
   "Apex": {
-   "pct": null,
-   "applies": "50",
-   "code": "%",
-   "verified": "Applies to"
+   "pct": 50.0,
+   "applies": "All Accounts",
+   "code": "SOPF",
+   "verified": "Dec 5"
   },
   "MyFundedFutures": {
-   "pct": null,
-   "applies": "40",
-   "code": "%",
-   "verified": "Applies to"
+   "pct": 40.0,
+   "applies": "All Plans",
+   "code": "SOPF",
+   "verified": "Dec 5"
   },
   "Lucid": {
-   "pct": null,
-   "applies": "30",
-   "code": "%",
-   "verified": "Applies to"
+   "pct": 30.0,
+   "applies": "All Accounts",
+   "code": "SOPF",
+   "verified": "Dec 5"
   }
  },
  "mine": {
@@ -44,7 +44,8 @@
    "mine_code": null,
    "mine": null,
    "best": 545.0,
-   "best_code": "%"
+   "best_code": "SOPF",
+   "prev": null
   },
   {
    "plan": "Standard",
@@ -61,7 +62,8 @@
    "mine_code": "IMAN",
    "mine": 113.4,
    "best": 97.0,
-   "best_code": "%"
+   "best_code": "SOPF",
+   "prev": null
   },
   {
    "plan": "DLL",
@@ -78,7 +80,8 @@
    "mine_code": "IMAN",
    "mine": 101.5,
    "best": 87.0,
-   "best_code": "%"
+   "best_code": "SOPF",
+   "prev": null
   },
   {
    "plan": "Daily EOD",
@@ -95,7 +98,8 @@
    "mine_code": "IMAN",
    "mine": 69.0,
    "best": 69.0,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Daily EOD DLL",
@@ -112,7 +116,8 @@
    "mine_code": "IMAN",
    "mine": 51.6,
    "best": 51.6,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Daily INTRA",
@@ -129,7 +134,8 @@
    "mine_code": "IMAN",
    "mine": 55.8,
    "best": 55.8,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Daily INTRA DLL",
@@ -146,7 +152,8 @@
    "mine_code": "IMAN",
    "mine": 43.2,
    "best": 43.2,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Flex",
@@ -163,7 +170,8 @@
    "mine_code": "IMAN",
    "mine": 58.2,
    "best": 58.2,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Flex DLL",
@@ -180,7 +188,8 @@
    "mine_code": "IMAN",
    "mine": 45.6,
    "best": 45.6,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Pro",
@@ -197,7 +206,8 @@
    "mine_code": "IMAN",
    "mine": 82.2,
    "best": 82.2,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Pro DLL",
@@ -214,7 +224,8 @@
    "mine_code": "IMAN",
    "mine": 69.6,
    "best": 69.6,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   },
   {
    "plan": "Direct",
@@ -226,7 +237,8 @@
    "mine_code": "IMAN",
    "mine": 197.4,
    "best": 197.4,
-   "best_code": "IMAN"
+   "best_code": "IMAN",
+   "prev": null
   }
  ]
 }
