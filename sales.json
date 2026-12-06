@@ -1,7 +1,10 @@
 [
-  {"firm": "MyFundedFutures", "code": "CLUB", "pct": 40, "applies": "Builder 25K (confirmed on site)", "ends": "Not confirmed", "checked": "Dec 6"},
+  {"firm": "Apex", "code": "SAVENOW", "pct": 90, "applies": "All evaluations. 25K no-activation Intraday Trail $690 to $69 confirmed on Apex's site", "ends": "Not stated", "checked": "Dec 6"},
+  {"firm": "MyFundedFutures", "code": "CLUB (new users)", "pct": 50, "applies": "Builder, Rapid, Rapid EOD and Pro", "ends": "Not stated", "checked": "Dec 6"},
+  {"firm": "MyFundedFutures", "code": "CLUB (existing users)", "pct": 40, "applies": "Same plans. This is the rate in your screenshot", "ends": "Not stated", "checked": "Dec 6"},
   {"firm": "MyFundedFutures", "code": "IMAN", "pct": 40, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
+  {"firm": "Lucid", "code": "Auto at checkout", "pct": 45, "applies": "All evaluations, only with the daily loss limit on", "ends": "Limited time", "checked": "Dec 6"},
+  {"firm": "Lucid", "code": "SOPF", "pct": 30, "applies": "All accounts (Save On Prop Firms)", "ends": "Not stated", "checked": "Dec 5"},
   {"firm": "Lucid", "code": "VAULT", "pct": null, "applies": "Percent not confirmed", "ends": "Not confirmed", "checked": "Dec 6"},
-  {"firm": "Lucid", "code": "IMAN", "pct": 30, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"},
-  {"firm": "Apex", "code": "Code name needed", "pct": 90, "applies": "25K Intraday Trail, Standard and No Activation Fee (confirmed on site)", "ends": "Not confirmed", "checked": "Dec 6"}
+  {"firm": "Lucid", "code": "IMAN", "pct": 30, "applies": "All plans (your code)", "ends": "Never expires", "checked": "Dec 6"}
 ]
