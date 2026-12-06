@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T16:40+00:00",
+ "checked": "2026-12-06T17:44+00:00",
  "codes": {
   "Apex": {
    "pct": 50.0,
@@ -23,8 +23,8 @@
  "mine": {
   "IMAN": {
    "Apex": 0,
-   "MyFundedFutures": 30,
-   "Lucid": 40
+   "MyFundedFutures": 40,
+   "Lucid": 30
   }
  },
  "errors": [],
@@ -60,7 +60,7 @@
    "mindays": "4",
    "firm": "MyFundedFutures",
    "mine_code": "IMAN",
-   "mine": 113.4,
+   "mine": 97.2,
    "best": 97.0,
    "best_code": "SOPF",
    "prev": null
@@ -78,7 +78,7 @@
    "mindays": "4",
    "firm": "MyFundedFutures",
    "mine_code": "IMAN",
-   "mine": 101.5,
+   "mine": 87.0,
    "best": 87.0,
    "best_code": "SOPF",
    "prev": null
@@ -96,10 +96,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 69.0,
-   "best": 69.0,
+   "mine": 80.5,
+   "best": 80.5,
    "best_code": "IMAN",
-   "prev": null
+   "prev": 69.0
   },
   {
    "plan": "Daily EOD DLL",
@@ -114,10 +114,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 51.6,
-   "best": 51.6,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 60.2,
+   "best": 60.0,
+   "best_code": "SOPF",
+   "prev": 51.6
   },
   {
    "plan": "Daily INTRA",
@@ -132,10 +132,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 55.8,
-   "best": 55.8,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 65.1,
+   "best": 65.0,
+   "best_code": "SOPF",
+   "prev": 55.8
   },
   {
    "plan": "Daily INTRA DLL",
@@ -150,10 +150,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 43.2,
-   "best": 43.2,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 50.4,
+   "best": 50.0,
+   "best_code": "SOPF",
+   "prev": 43.2
   },
   {
    "plan": "Flex",
@@ -168,10 +168,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 58.2,
-   "best": 58.2,
+   "mine": 67.9,
+   "best": 67.9,
    "best_code": "IMAN",
-   "prev": null
+   "prev": 58.2
   },
   {
    "plan": "Flex DLL",
@@ -186,10 +186,10 @@
    "mindays": "2",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 45.6,
-   "best": 45.6,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 53.2,
+   "best": 53.0,
+   "best_code": "SOPF",
+   "prev": 45.6
   },
   {
    "plan": "Pro",
@@ -204,10 +204,10 @@
    "mindays": "1",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 82.2,
-   "best": 82.2,
+   "mine": 95.9,
+   "best": 95.9,
    "best_code": "IMAN",
-   "prev": null
+   "prev": 82.2
   },
   {
    "plan": "Pro DLL",
@@ -222,10 +222,10 @@
    "mindays": "1",
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 69.6,
-   "best": 69.6,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 81.2,
+   "best": 81.0,
+   "best_code": "SOPF",
+   "prev": 69.6
   },
   {
    "plan": "Direct",
@@ -235,10 +235,10 @@
    "reset": null,
    "firm": "Lucid",
    "mine_code": "IMAN",
-   "mine": 197.4,
-   "best": 197.4,
-   "best_code": "IMAN",
-   "prev": null
+   "mine": 230.3,
+   "best": 230.0,
+   "best_code": "SOPF",
+   "prev": 197.4
   }
  ]
 }
