@@ -1,23 +1,23 @@
 {
- "checked": "2026-12-06T04:56+00:00",
+ "checked": "2026-12-06T08:43+00:00",
  "codes": {
   "Apex": {
    "pct": 50.0,
    "applies": "All Accounts",
    "code": "SOPF",
-   "verified": "Dec 5"
+   "verified": "Dec 6"
   },
   "MyFundedFutures": {
    "pct": 40.0,
    "applies": "All Plans",
    "code": "SOPF",
-   "verified": "Dec 5"
+   "verified": "Dec 6"
   },
   "Lucid": {
    "pct": 30.0,
    "applies": "All Accounts",
    "code": "SOPF",
-   "verified": "Dec 5"
+   "verified": "Dec 6"
   }
  },
  "mine": {
