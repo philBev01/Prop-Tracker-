@@ -14,13 +14,19 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
-.sub{color:var(--mut);margin:0 0 16px}
-#err{color:var(--warn);margin:0 0 12px}
+h2{font-size:18px;margin:20px 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 8px}
+#err,.warn{color:var(--warn)}
+#err{margin:0 0 8px}
 select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin:0 0 14px}
-.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0 0 16px}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin:0 0 16px}
 .c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-.c b{display:block;margin-bottom:4px}
-.chip{display:inline-block;background:var(--chip);border-radius:4px;padding:1px 7px;font-size:13px;margin-right:4px}
+.r{padding:7px 0;border-top:1px solid var(--line)}
+.r:first-of-type{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.chip{display:inline-block;background:var(--chip);border-radius:4px;padding:1px 7px;font-size:13px;font-weight:700}
+.pct{color:var(--best);font-weight:700}
 .m{color:var(--mut);font-size:13px}
 .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
 table{border-collapse:collapse;width:100%;min-width:960px}
@@ -38,21 +44,25 @@ tr.top td{background:color-mix(in srgb,var(--best) 9%,transparent)}
 <h1>25K prop firm price tracker</h1>
 <p class="sub" id="sub">Loading…</p>
 <p id="err"></p>
+<h2>Current sale codes</h2>
+<p class="m" id="info"></p>
 <div class="codes" id="codes"></div>
+<h2>Prices</h2>
 <select id="firm" aria-label="Firm"><option value="">All firms</option><option>Apex</option><option>MyFundedFutures</option><option>Lucid</option></select>
 <div class="wrap"><table>
 <thead><tr><th>Firm and plan</th><th>List</th><th>Public code</th><th>Your code</th><th>Best price</th><th>Reset</th><th>Target / drawdown</th><th>Daily loss</th><th>Consistency</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
-<p class="m" style="margin-top:14px;max-width:80ch">25K plans with no activation fee only. Prices and public codes come from Save On Prop Firms and can lag a firm’s own site, so confirm at checkout. “Your code” uses the discounts in my_codes.json.</p>
+<p class="m" style="margin-top:14px;max-width:80ch">25K plans with no activation fee only. Entries you confirmed on a firm’s own site override everything else. Codes marked “Found automatically” come from a third-party deals site and are not verified by the firm, so confirm at checkout.</p>
 </main>
 <script>
-var D=null;
+var D=null,FIRMS=["Apex","MyFundedFutures","Lucid"];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function usd(v){return v==null?"–":"$"+(v%1?v.toFixed(2):v)}
 function ago(s){var m=Math.round((Date.now()-new Date(s))/60000);return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 function cell(tr,x,c){var td=el("td",c,x);tr.appendChild(td);return td}
+function get(u){return fetch(u+"?"+Date.now()).then(function(r){return r.json()})}
 function render(){
  var f=$("firm").value,body=$("rows");body.textContent="";
  var rows=D.rows.filter(function(r){return !f||r.firm===f}).sort(function(a,b){return (a.best==null)-(b.best==null)||a.best-b.best});
@@ -60,7 +70,7 @@ function render(){
   var tr=el("tr",i===0?"top":"");
   var t=cell(tr,"");t.appendChild(el("strong",null,r.firm));t.appendChild(el("br"));t.appendChild(el("span","m",r.plan+(r.stale?" (last saved)":"")));
   cell(tr,usd(r.list));
-  var pub=cell(tr,usd(r.public));
+  cell(tr,usd(r.public));
   var mine=cell(tr,r.mine==null?"–":usd(r.mine));
   if(r.mine!=null){mine.appendChild(el("br"));mine.appendChild(el("span","chip",r.mine_code))}
   var b=cell(tr,"");b.appendChild(el("span","p good",usd(r.best)));
@@ -72,24 +82,44 @@ function render(){
   body.appendChild(tr);
  });
 }
-function go(d){
- D=d;
- $("sub").textContent="Last checked "+ago(d.checked)+". Updates itself every 4 hours.";
- $("err").textContent=(d.errors||[]).join(" ");
+function codes(d,mine,dd){
  var box=$("codes");
- ["Apex","MyFundedFutures","Lucid"].forEach(function(k){
-  var c=d.codes[k]||{},card=el("div","c");
-  card.appendChild(el("b",null,k));
-  var l=el("div");l.appendChild(el("span","chip",c.code||"No code found"));l.appendChild(document.createTextNode(c.pct!=null?c.pct+"% off":""));card.appendChild(l);
-  if(c.applies)card.appendChild(el("div","m",c.applies+". Verified "+c.verified.replace("Verified ","")+"."));
-  Object.keys(d.mine).forEach(function(n){var p=d.mine[n][k];card.appendChild(el("div","m","Your code "+n+": "+(p?p+"% off":"nothing")))});
+ FIRMS.forEach(function(k){
+  var rows=[],seen={};
+  function add(x){
+   var key=(x.code||"").toLowerCase();if(!key)return;
+   if(seen[key]){var s=seen[key];
+    if(x.auto&&x.pct!=null&&s.pct!=null&&x.pct!==s.pct)s.warn="A deals site lists "+x.pct+"% for this code. The confirmed "+s.pct+"% is shown.";
+    return}
+   seen[key]=x;rows.push(x)}
+  mine.filter(function(x){return x.firm===k}).forEach(function(x){add({code:x.code,pct:x.pct,applies:x.applies,meta:"Ends: "+(x.ends||"unknown")+" · Checked "+(x.checked||"")})});
+  var c=d.codes[k];
+  if(c&&c.code)add({code:c.code,pct:c.pct,applies:c.applies,meta:"Used for prices · Checked "+(c.verified||"")});
+  ((dd.deals||{})[k]||[]).forEach(function(x){add({code:x.code,pct:x.pct,applies:x.applies,meta:"Found automatically",auto:true})});
+  rows.sort(function(x,y){return (y.pct||0)-(x.pct||0)});
+  var card=el("div","c");card.appendChild(el("h3",null,k));
+  if(!rows.length)card.appendChild(el("div","m","No codes listed yet."));
+  rows.forEach(function(x){
+   var r=el("div","r"),line=el("div","row");
+   line.appendChild(el("span","chip",x.code));
+   line.appendChild(el("span","pct",x.pct!=null?x.pct+"% off":"% not confirmed"));
+   line.appendChild(el("span",null,x.applies||""));
+   r.appendChild(line);
+   r.appendChild(el("div","m",x.meta));
+   if(x.warn)r.appendChild(el("div","warn m",x.warn));
+   card.appendChild(r);
+  });
   box.appendChild(card);
  });
- render();
 }
+Promise.all([get("data.json"),get("sales.json").catch(function(){return []}),get("deals.json").catch(function(){return {deals:{}}})]).then(function(a){
+ D=a[0];var dd=a[2];
+ $("sub").textContent="Prices last checked "+ago(D.checked)+". Updates itself every 4 hours.";
+ $("err").textContent=(D.errors||[]).join(" ");
+ $("info").textContent=dd.checked?"Live codes last read "+ago(dd.checked)+" from ThePropFirmGuide."+(dd.error?" Problem reading them: "+dd.error:""):"Live codes haven’t been read yet.";
+ codes(D,a[1],dd);render();
+}).catch(function(){$("sub").textContent="";$("err").textContent="Couldn’t load data.json. Run the Update prices workflow once, then refresh."});
 $("firm").onchange=render;
-fetch("data.json?"+Date.now()).then(function(r){return r.json()}).then(go).catch(function(){
- $("sub").textContent="";$("err").textContent="Couldn’t load data.json. Run the Update prices workflow once, then refresh."});
 </script>
 </body>
 </html>
