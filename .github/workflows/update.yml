@@ -17,6 +17,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
       - run: python scrape.py
+      - run: python deals.py
       - run: |
           git config user.name "price-bot"
           git config user.email "bot@users.noreply.github.com"
