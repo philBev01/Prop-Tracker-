@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-06T18:30+00:00",
+ "checked": "2026-12-06T18:31+00:00",
  "codes": {
   "Apex": {
-   "pct": 90,
-   "applies": "All evaluations. The 90% is confirmed on Apex's site, the code name is from ThePropFirmGuide",
-   "code": "SAVENOW",
-   "verified": "Dec 6 (confirmed by you)"
+   "pct": 50.0,
+   "applies": "All Accounts",
+   "code": "SOPF",
+   "verified": "Dec 6"
   },
   "MyFundedFutures": {
-   "pct": 40,
-   "applies": "Builder, Rapid, Rapid EOD and Pro",
-   "code": "CLUB",
-   "verified": "Dec 6 (confirmed by you)"
+   "pct": 40.0,
+   "applies": "All Plans",
+   "code": "SOPF",
+   "verified": "Dec 6"
   },
   "Lucid": {
    "pct": 30.0,
@@ -32,7 +32,7 @@
   {
    "plan": "No Act",
    "list": 1090.0,
-   "public": 109.0,
+   "public": 545.0,
    "activation": "None",
    "reset": null,
    "target": "$1,500",
@@ -43,14 +43,14 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 109.0,
-   "best_code": "SAVENOW",
-   "prev": 545.0
+   "best": 545.0,
+   "best_code": "SOPF",
+   "prev": 109.0
   },
   {
    "plan": "Standard",
    "list": 162.0,
-   "public": 97.2,
+   "public": 97.0,
    "activation": "None",
    "reset": null,
    "target": "$1,500",
@@ -61,9 +61,9 @@
    "firm": "MyFundedFutures",
    "mine_code": "IMAN",
    "mine": 97.2,
-   "best": 97.2,
-   "best_code": "CLUB",
-   "prev": 97.0
+   "best": 97.0,
+   "best_code": "SOPF",
+   "prev": 97.2
   },
   {
    "plan": "DLL",
@@ -80,7 +80,7 @@
    "mine_code": "IMAN",
    "mine": 87.0,
    "best": 87.0,
-   "best_code": "CLUB",
+   "best_code": "SOPF",
    "prev": null
   },
   {
