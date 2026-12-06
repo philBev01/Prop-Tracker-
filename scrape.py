@@ -6,7 +6,7 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://saveonpropfirms.com"
-FIRMS = {  # short name: (name on the promos page, accounts page)
+FIRMS = {  # short name: (name on the site, accounts page)
     "Apex": ("Apex Trader Funding", "/prop-firms/apex-trader-funding/accounts"),
     "MyFundedFutures": ("My Funded Futures", "/prop-firms/my-funded-futures/accounts"),
     "Lucid": ("Lucid Trading", "/prop-firms/lucid-trading/accounts"),
@@ -30,10 +30,15 @@ def label(s):
     return (m.group(1) + "K", m.group(2).strip() or "Standard") if m else (None, None)
 
 
-def parse_firm(path):
-    prices, rules = {}, {}
-    for t in get(path).find_all("table"):
-        rows = [[c.get_text(" ", strip=True) for c in r.find_all(["th", "td"])] for r in t.find_all("tr")]
+def parse_firm(path, site_name):
+    prices, rules, group = {}, {}, ""
+    for node in get(path).find_all(["h2", "table"]):
+        if node.name == "h2":  # plan headings like "My Funded Futures Builder"
+            text = node.get_text(" ", strip=True)
+            if text.startswith(site_name):
+                group = text[len(site_name):].strip()
+            continue
+        rows = [[c.get_text(" ", strip=True) for c in r.find_all(["th", "td"])] for r in node.find_all("tr")]
         if not rows:
             continue
         head = " ".join(rows[0])
@@ -41,6 +46,10 @@ def parse_firm(path):
             size, plan = label(c[0]) if c else (None, None)
             if size != SIZE:
                 continue
+            if group and plan == "Standard":
+                plan = group
+            elif group and plan.upper() == "DLL":
+                plan = group + " DLL"
             if "List price" in head and len(c) >= 5:
                 prices[plan] = dict(plan=plan, list=money(c[1]), public=money(c[2]), activation=c[3], reset=money(c[4]))
             elif "Target" in head and "Min days" in head and len(c) >= 6:
@@ -74,9 +83,9 @@ def main():
         codes = parse_codes(get("/promos"))
     except Exception as e:
         errors.append(f"Codes: {e}")
-    for short, (_, path) in FIRMS.items():
+    for short, (name, path) in FIRMS.items():
         try:
-            got = [dict(r, firm=short) for r in parse_firm(path)]
+            got = [dict(r, firm=short) for r in parse_firm(path, name)]
         except Exception as e:
             got = []
             errors.append(f"{short}: {e}")
