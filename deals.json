@@ -16,16 +16,16 @@
   ],
   "MyFundedFutures": [
    {
-    "code": "CLUB",
+    "code": "GUIDE",
     "pct": 50.0,
     "applies": "50% Off for New Customers",
-    "note": "Code CLUB takes 50 percent off every Builder, Rapid, Signature, Rapid EOD and Pro account on your first purchase, which is what the prices in the table above show. A 25K Builder drops from $105.00 to $52.50, a 5K Signatu"
+    "note": "Code GUIDE takes 50 percent off every Builder, Rapid, Signature, Rapid EOD and Pro account on your first purchase, which is what the prices in the table above show. A 25K Builder drops from $105.00 to $52.50, a 5K Signat"
    },
    {
-    "code": "CLUB",
+    "code": "GUIDE",
     "pct": 40.0,
     "applies": "40% Off All Accounts",
-    "note": "Already a My Funded Futures customer? The same code CLUB takes 40 percent off every account and size. A 25K Builder costs $63.00, a 10K Signature $139.80, a 50K Rapid EOD $165.00 and a 150K Pro $334.20."
+    "note": "Already a My Funded Futures customer? The same code GUIDE takes 40 percent off every account and size. A 25K Builder costs $63.00, a 10K Signature $139.80, a 50K Rapid EOD $165.00 and a 150K Pro $334.20."
    }
   ],
   "Lucid": [
@@ -43,6 +43,6 @@
    }
   ]
  },
- "checked": "2026-12-09T17:22+00:00",
+ "checked": "2026-12-09T21:00+00:00",
  "error": ""
 }
