@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T17:23+00:00",
+ "checked": "2026-12-10T21:02+00:00",
  "codes": {
   "Apex": {
    "pct": 90,
@@ -50,8 +50,8 @@
   },
   {
    "plan": "Intraday",
-   "list": 167.0,
-   "public": 16.7,
+   "list": 197.0,
+   "public": 19.7,
    "act": 109.0,
    "reset": null,
    "target": "$1,500",
@@ -62,10 +62,10 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 16.7,
+   "best": 19.7,
    "best_code": "SAVENOW",
-   "total": 125.7,
-   "prev": null
+   "total": 128.7,
+   "prev": 16.7
   },
   {
    "plan": "EOD No Act",
@@ -107,8 +107,8 @@
   },
   {
    "plan": "Legacy",
-   "list": 177.0,
-   "public": 17.7,
+   "list": 197.0,
+   "public": 19.7,
    "act": 99.0,
    "reset": 177.0,
    "target": "$1,500",
@@ -119,10 +119,10 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 17.7,
+   "best": 19.7,
    "best_code": "SAVENOW",
-   "total": 116.7,
-   "prev": null
+   "total": 118.7,
+   "prev": 17.7
   },
   {
    "plan": "Builder",
