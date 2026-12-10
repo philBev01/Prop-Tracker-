@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T01:19+00:00",
+ "checked": "2026-12-10T05:35+00:00",
  "codes": {
   "Apex": {
    "pct": 90,
@@ -17,7 +17,7 @@
    "pct": 30.0,
    "applies": "All Accounts",
    "code": "SOPF",
-   "verified": "Dec 9"
+   "verified": "Dec 10"
   }
  },
  "mine": {
