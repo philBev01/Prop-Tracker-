@@ -17,6 +17,12 @@
   "MyFundedFutures": [
    {
     "code": "GUIDE",
+    "pct": null,
+    "applies": "No Daily Profit Cap on Signature",
+    "note": "From December 14 to December 31, Signature accounts trade with no daily profit cap, on new and existing 5K, 10K and 20K accounts. Total payouts still run up to the $100,000 lifetime maximum per user. The offer works with"
+   },
+   {
+    "code": "GUIDE",
     "pct": 50.0,
     "applies": "50% Off for New Customers",
     "note": "Code GUIDE takes 50 percent off every Builder, Rapid, Signature, Rapid EOD and Pro account on your first purchase, which is what the prices in the table above show. A 25K Builder drops from $105.00 to $52.50, a 5K Signat"
@@ -43,6 +49,6 @@
    }
   ]
  },
- "checked": "2026-12-14T13:41+00:00",
+ "checked": "2026-12-14T17:28+00:00",
  "error": ""
 }
