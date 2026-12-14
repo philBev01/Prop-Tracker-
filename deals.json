@@ -43,6 +43,6 @@
    }
   ]
  },
- "checked": "2026-12-14T01:17+00:00",
- "error": "HTTPSConnectionPool(host='thepropfirmguide.com', port=443): Max retries exceeded with url: /futures-deals/ (Caused by NewConnectionError(\"HTTPSConnection(host='thepropfirmguide.com', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+ "checked": "2026-12-14T05:39+00:00",
+ "error": ""
 }
