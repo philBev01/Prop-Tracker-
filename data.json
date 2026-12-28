@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T16:42+00:00",
+ "checked": "2026-12-28T20:30+00:00",
  "codes": {
   "Apex": {
    "pct": 90,
@@ -50,9 +50,9 @@
   },
   {
    "plan": "Intraday",
-   "list": 197.0,
-   "public": 19.7,
-   "act": 109.0,
+   "list": 203.0,
+   "public": 20.3,
+   "act": 59.0,
    "reset": null,
    "target": "$1,500",
    "drawdown": "$1,000 Intraday",
@@ -62,15 +62,15 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 19.7,
+   "best": 20.3,
    "best_code": "SAVENOW",
-   "total": 128.7,
-   "prev": 16.7
+   "total": 79.3,
+   "prev": 19.7
   },
   {
    "plan": "EOD No Act",
-   "list": 1090.0,
-   "public": 109.0,
+   "list": 890.0,
+   "public": 89.0,
    "act": 0.0,
    "reset": null,
    "target": "$1,500",
@@ -81,16 +81,16 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 109.0,
+   "best": 89.0,
    "best_code": "SAVENOW",
-   "total": 109.0,
-   "prev": null
+   "total": 89.0,
+   "prev": 109.0
   },
   {
    "plan": "EOD",
-   "list": 490.0,
-   "public": 49.0,
-   "act": 149.0,
+   "list": 203.0,
+   "public": 20.3,
+   "act": 79.0,
    "reset": null,
    "target": "$1,500",
    "drawdown": "$1,000 EOD",
@@ -100,16 +100,16 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 49.0,
+   "best": 20.3,
    "best_code": "SAVENOW",
-   "total": 198.0,
-   "prev": null
+   "total": 99.3,
+   "prev": 49.0
   },
   {
    "plan": "Legacy",
-   "list": 197.0,
-   "public": 19.7,
-   "act": 99.0,
+   "list": 203.0,
+   "public": 20.3,
+   "act": 69.0,
    "reset": 177.0,
    "target": "$1,500",
    "drawdown": "$1,500 Intraday",
@@ -119,10 +119,10 @@
    "firm": "Apex",
    "mine_code": null,
    "mine": null,
-   "best": 19.7,
+   "best": 20.3,
    "best_code": "SAVENOW",
-   "total": 118.7,
-   "prev": 17.7
+   "total": 89.3,
+   "prev": 19.7
   },
   {
    "plan": "Builder",
